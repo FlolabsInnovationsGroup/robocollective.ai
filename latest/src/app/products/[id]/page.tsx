@@ -91,7 +91,8 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                 name: productDetails.name,
                 description: productDetails.description,
                 category: catalogProduct.categoryTitle,
-                image: productImageUrls(id).map(src => absoluteUrl(src)),
+                // Some gallery file names contain spaces; percent-encode them so each image is a valid URL.
+                image: productImageUrls(id).map(src => absoluteUrl(encodeURI(src))),
                 url: absoluteUrl(productPath),
                 ...(price
                     ? {
