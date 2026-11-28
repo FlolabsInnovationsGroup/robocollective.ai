@@ -157,11 +157,11 @@ function FooterLink({
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
     return (
-        <h4
+        <p
             className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[#00DBFF]"
         >
             {children}
-        </h4>
+        </p>
     );
 }
 

@@ -2,34 +2,26 @@ import type { MetadataRoute } from "next";
 
 import { blogPosts } from "@/data/blog";
 import { productById } from "@/data/catalog";
+import { toIsoDate } from "@/lib/dates";
 import { absoluteUrl } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+// Product ids whose page canonicalises to another product URL (see products/[id]/page.tsx).
+const NON_CANONICAL_PRODUCT_IDS = new Set(["h1"]);
 
-  const staticPages: MetadataRoute.Sitemap = [
-    { url: absoluteUrl("/"), lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: absoluteUrl("/shop"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: absoluteUrl("/about"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: absoluteUrl("/contact"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: absoluteUrl("/rent"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: absoluteUrl("/resell"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: absoluteUrl("/blog"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-  ];
+export default function sitemap(): MetadataRoute.Sitemap {
+  // lastModified is only emitted where a real date exists; changefreq and priority are ignored by Google.
+  const staticPages: MetadataRoute.Sitemap = ["/", "/shop", "/about", "/contact", "/rent", "/resell", "/blog"].map(
+    (path) => ({ url: absoluteUrl(path) }),
+  );
 
   const blogPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: absoluteUrl(`/blog/${post.slug}`),
-    lastModified: new Date(post.date),
-    changeFrequency: "monthly",
-    priority: 0.7,
+    lastModified: toIsoDate(post.date),
   }));
 
-  const productPages: MetadataRoute.Sitemap = Object.keys(productById).map((id) => ({
-    url: absoluteUrl(`/products/${id}`),
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.7,
-  }));
+  const productPages: MetadataRoute.Sitemap = Object.keys(productById)
+    .filter((id) => !NON_CANONICAL_PRODUCT_IDS.has(id))
+    .map((id) => ({ url: absoluteUrl(`/products/${id}`) }));
 
   return [...staticPages, ...blogPages, ...productPages];
 }

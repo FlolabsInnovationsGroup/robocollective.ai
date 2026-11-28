@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import { Nav } from "@/components/ui/Nav";
 import { Footer } from "@/components/sections/Footer";
 import { ContactHero, ContactForm, ContactInfo } from "@/components/sections";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-    title: 'Contact Us | RoboCollective.ai',
+export const metadata: Metadata = pageMetadata({
+    title: 'Contact Us',
     description: 'Get in touch with RoboCollective to find the perfect robot or accessories for your home or business. We are here to help.',
-};
+    path: '/contact',
+});
 
 export default function ContactPage() {
     return (

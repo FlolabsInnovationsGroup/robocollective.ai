@@ -14,6 +14,7 @@ const posts = [
         excerpt: "Restaurants streamline delivery, inventory, and customer experience with automation that understands service flow. We break down how robotics paired with predictive staffing keeps food on time and guests delighted.",
         category: "Industry Insights",
         date: "September 25, 2025",
+        isoDate: "2025-09-25",
         href: "/blog/how-robots-help-restaurants-cut-costs",
     },
     {
@@ -21,6 +22,7 @@ const posts = [
         excerpt: "Interactive robots forge unforgettable moments whether you are hosting university showcases, grand openings, or entertainment launches. Learn how rental fleets can flex with every venue.",
         category: "Use Cases",
         date: "August 8, 2025",
+        isoDate: "2025-08-08",
         href: "/blog/robot-rental-for-events",
     }
 ];
@@ -72,12 +74,12 @@ export default function BlogPage() {
                                     <div className={`${jetbrainsMono.className} flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-widest text-[#00DBFF] mb-6`}>
                                         <span>{post.category}</span>
                                         <span className="w-1.5 h-1.5 rounded-full bg-white/20" />
-                                        <span className="text-neutral-500">{post.date}</span>
+                                        <time dateTime={post.isoDate} className="text-neutral-500">{post.date}</time>
                                     </div>
 
-                                    <h3 className={`${spaceGrotesk.className} text-2xl md:text-3xl font-bold mb-6 group-hover:text-[#00DBFF] transition-colors line-clamp-2 md:line-clamp-3 leading-tight`}>
+                                    <h2 className={`${spaceGrotesk.className} text-2xl md:text-3xl font-bold mb-6 group-hover:text-[#00DBFF] transition-colors line-clamp-2 md:line-clamp-3 leading-tight`}>
                                         {post.title}
-                                    </h3>
+                                    </h2>
 
                                     <p className="text-neutral-400 leading-relaxed mb-10 line-clamp-3 md:line-clamp-4 flex-grow">
                                         {post.excerpt}

@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { Space_Grotesk, JetBrains_Mono } from 'next/font/google';
 import type { BlogPost } from "@/data/blog";
+import { toIsoDate } from "@/lib/dates";
 
 const spaceGrotesk = Space_Grotesk({ subsets: ['latin'] });
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'] });
@@ -45,7 +46,7 @@ export function BlogPostHero({ post }: { post: BlogPost }) {
                     <div className={`${jetbrainsMono.className} flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-[#00DBFF]`}>
                         <span>{post.category}</span>
                         <span className="w-1.5 h-1.5 rounded-full bg-white/20" />
-                        <span className="text-neutral-500">{post.date}</span>
+                        <time dateTime={toIsoDate(post.date)} className="text-neutral-500">{post.date}</time>
                     </div>
                 </motion.div>
 

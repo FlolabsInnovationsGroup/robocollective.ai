@@ -5,6 +5,9 @@ import { Geist } from "next/font/google";
 import { Nav } from "@/components/ui/Nav";
 import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { DEFAULT_OG_IMAGE, SITE_NAME, siteGraph } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 
 import "./globals.css";
@@ -16,11 +19,34 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "RoboCollective.ai - Intelligent Digital Operations",
+const DEFAULT_DESCRIPTION =
+  "Buy robots for sale from trusted makers worldwide, professionally delivered, set up, and fully supported. Explore industrial, service, and educational robots at RoboCollective.ai.";
 
-  description:
-    "Buy robots for sale from trusted makers worldwide, professionally delivered, set up, and fully supported. Explore industrial, service, and educational robots at RoboCollective.ai.",
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+
+  title: {
+    default: "Buy, Rent & Resell Robots | RoboCollective.ai",
+    template: `%s | ${SITE_NAME}`,
+  },
+
+  description: DEFAULT_DESCRIPTION,
+
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_US",
+    title: "Buy, Rent & Resell Robots | RoboCollective.ai",
+    description: DEFAULT_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Buy, Rent & Resell Robots | RoboCollective.ai",
+    description: DEFAULT_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 
   verification: {
     google: "m-L9bDEve96SpdkHWhqyJJjeRUXiBrs6NNQyrCV0EPw",
@@ -76,6 +102,8 @@ export default function RootLayout({
         </noscript>
         {/* End Google Tag Manager (noscript) */}
 
+        <JsonLd data={siteGraph} />
+
         <Script id="google-tag-manager" strategy="lazyOnload">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
         </Script>
@@ -91,42 +119,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-// import type { Metadata } from "next";
-// import Script from "next/script";
-// import { Geist } from "next/font/google";
-// import { Nav, ScrollToTopButton } from "@/components/ui";
-// import { ThemeProvider } from "@/components/providers/ThemeProvider";
-// import { THEME_STORAGE_KEY } from "@/lib/theme";
-// import "./globals.css";
-
-// const geistSans = Geist({
-//   variable: "--font-geist-sans",
-//   subsets: ["latin"],
-// });
-
-// export const metadata: Metadata = {
-//   title: "RoboCollective.ai - Intelligent Digital Operations",
-//   description: "Buy robots for sale from trusted makers worldwide and delivered, professionally set up, and fully supported. Explore industrial, service, and educational robots at RoboCollective.ai",
-// };
-
-// const themeInitScript = `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t==="light"){document.documentElement.classList.add("light");document.documentElement.dataset.theme="light";}else{document.documentElement.dataset.theme=t==="dark"?t:"dark";}}catch(e){}})();`;
-
-// export default function RootLayout({ children }: { children: React.ReactNode }) {
-//   return (
-//     <html lang="en" suppressHydrationWarning>
-//       <head>
-//         <Script id="theme-init" strategy="beforeInteractive">
-//           {themeInitScript}
-//         </Script>
-//       </head>
-//       <body className={`${geistSans.className} bg-black`} suppressHydrationWarning>
-//         <ThemeProvider>
-//           <Nav />
-//           {children}
-//           <ScrollToTopButton />
-//         </ThemeProvider>
-//       </body>
-//     </html>
-//   );
-// }
