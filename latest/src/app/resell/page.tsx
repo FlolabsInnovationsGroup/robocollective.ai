@@ -7,7 +7,7 @@ import { ORGANIZATION_ID, pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 const RESELL_DESCRIPTION =
-  "Recover capital and move idle robots to trusted buyers. List your underused robots with a partner who understands specs, compatibility, and ideal buyers across industries.";
+  "Recover capital and move idle robots to trusted buyers. List your underused platforms with a partner who understands specs, compatibility, and ideal buyers.";
 
 export const metadata = pageMetadata({
   title: "Resell Your Robots to Trusted Buyers",

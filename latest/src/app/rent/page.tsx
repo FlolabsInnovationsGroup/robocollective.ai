@@ -10,7 +10,7 @@ const RENT_DESCRIPTION =
   "Rent robots for events, temporary projects, or pilot programs without the capital investment. Deploy advanced hardware with RoboCollective.ai.";
 
 export const metadata = pageMetadata({
-  title: "Robot Rentals for Events, Projects & Pilots",
+  title: "Rent Robots for Events & Pilot Programs",
   description: RENT_DESCRIPTION,
   path: "/rent",
 });

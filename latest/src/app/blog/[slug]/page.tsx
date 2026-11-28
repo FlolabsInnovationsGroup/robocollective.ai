@@ -6,7 +6,7 @@ import { getBlogPost, blogPosts } from "@/data/blog";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbList, DEFAULT_OG_IMAGE, ORGANIZATION_ID, pageMetadata, toIsoDate, WEBSITE_ID } from "@/lib/seo";
+import { breadcrumbList, DEFAULT_OG_IMAGE, metaTitle, ORGANIZATION_ID, pageMetadata, toIsoDate, WEBSITE_ID } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export async function generateStaticParams() {
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getBlogPost(slug);
   if (!post) return { title: "Post Not Found", robots: { index: false } };
   return pageMetadata({
-    title: post.title,
+    title: metaTitle(post.title),
     description: post.excerpt,
     path: `/blog/${slug}`,
     type: "article",

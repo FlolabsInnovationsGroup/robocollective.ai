@@ -8,7 +8,7 @@ import { Footer } from "@/components/sections/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PRODUCT_IMAGES } from "@/data/productGallery";
 import { getProductImage } from "@/data/productImages";
-import { breadcrumbList, ORGANIZATION_ID, pageMetadata } from "@/lib/seo";
+import { breadcrumbList, ORGANIZATION_ID, pageMetadata, productMetaDescription } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 // Flatten all products from the catalog for lookup
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     const images = productImageUrls(id).slice(0, 1).map(url => ({ url, alt: product.name }));
     return pageMetadata({
         title: product.name,
-        description: product.description,
+        description: productMetaDescription(product.name, product.description, product.categoryTitle),
         path,
         canonicalPath: canonicalId ? `/products/${canonicalId}` : undefined,
         images,

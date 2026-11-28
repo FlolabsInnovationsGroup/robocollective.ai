@@ -75,7 +75,8 @@ export function BlogPostContent({ post }: { post: BlogPost }) {
                                     <div key={index} className="bg-neutral-950 border border-white/10 p-6 mb-6 rounded-2xl hover:border-[#00DBFF]/30 transition-colors">
                                         <div className="flex items-start gap-4 mb-3">
                                             <HelpCircle className="w-6 h-6 text-[#00DBFF] flex-shrink-0 mt-0.5" />
-                                            <h4 className="text-white font-bold text-lg">{block.question}</h4>
+                                            {/* h3 (FAQs sit under an h2); margins pinned to the prose-lg h4 values it rendered with before. */}
+                                            <h3 className="text-white font-bold text-lg mt-[1.7777778em] mb-[0.4444444em]">{block.question}</h3>
                                         </div>
                                         <div className="pl-10">
                                             <p className="text-neutral-400">{block.answer}</p>

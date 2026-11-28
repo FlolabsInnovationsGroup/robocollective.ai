@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
   title: "Buy, Rent & Resell Robots | RoboCollective.ai",
   absoluteTitle: true,
   description:
-    "Buy robots for sale from trusted makers worldwide, professionally delivered, set up, and fully supported. Explore industrial, service, and educational robots at RoboCollective.ai.",
+    "Buy robots for sale from trusted makers worldwide, professionally delivered, set up, and fully supported. Explore industrial, service, and educational robots.",
   path: "/",
 });
 

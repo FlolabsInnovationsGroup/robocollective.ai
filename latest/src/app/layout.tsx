@@ -20,7 +20,7 @@ const geistSans = Geist({
 });
 
 const DEFAULT_DESCRIPTION =
-  "Buy robots for sale from trusted makers worldwide, professionally delivered, set up, and fully supported. Explore industrial, service, and educational robots at RoboCollective.ai.";
+  "Buy robots for sale from trusted makers worldwide, professionally delivered, set up, and fully supported. Explore industrial, service, and educational robots.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -120,7 +120,7 @@ export function ResellContent() {
                                     { title: "3. Support and payout", desc: "We help coordinate logistics, basic onboarding guidance, and return checks. After each completed rental, you receive payment." }
                                 ].map((item, idx) => (
                                     <div key={idx} className="bg-black/50 border border-white/5 rounded-xl p-6">
-                                        <h4 className="text-white font-bold mb-2">{item.title}</h4>
+                                        <h3 className="text-white font-bold mb-2">{item.title}</h3>
                                         <p className="text-sm text-neutral-400 leading-relaxed">{item.desc}</p>
                                     </div>
                                 ))}
