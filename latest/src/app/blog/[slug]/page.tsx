@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getBlogPost(slug);
   if (!post) return { title: "Post Not Found", robots: { index: false } };
   return pageMetadata({
-    title: metaTitle(post.title),
+    title: post.seoTitle ?? metaTitle(post.title),
     description: post.excerpt,
     path: `/blog/${slug}`,
     type: "article",

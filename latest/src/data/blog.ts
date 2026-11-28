@@ -9,6 +9,8 @@ export interface ContentBlock {
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Optional <title>/OG title (without the brand suffix) when the headline does not fit 50-60 chars. */
+  seoTitle?: string;
   excerpt: string;
   category: string;
   date: string;
@@ -60,6 +62,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "robot-rental-for-events",
     title: "Robot Rental for Events: Elevate Experiences with Cutting-Edge Robotics",
+    seoTitle: "Robot Rental for Events & Experiences",
     excerpt: "Interactive robots forge unforgettable moments whether you are hosting university showcases, grand openings, or entertainment launches.",
     category: "Use Cases",
     date: "August 8, 2025",
